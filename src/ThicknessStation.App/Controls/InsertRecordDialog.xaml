@@ -1,0 +1,73 @@
+<Window x:Class="ThicknessStation.App.Controls.InsertRecordDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="插入记录" Width="560" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        ShowInTaskbar="False" Background="{StaticResource Brush.Surface}"
+        FontFamily="Microsoft YaHei" UseLayoutRounding="True">
+    <Border Padding="24,20,24,20">
+        <StackPanel>
+            <TextBlock Text="插入记录（手工录入）" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource Brush.Text}" />
+            <TextBlock Text="按 Product 表字段填写；厚度与结果可留空，由当前参数与上下限自动算出。手工插入不生成单件报表，插入动作写入日志。"
+                       Style="{StaticResource Cap}" TextWrapping="Wrap" Margin="0,6,0,0" />
+
+            <Grid Margin="0,16,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="112" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="时间" Style="{StaticResource Lbl}" VerticalAlignment="Center" />
+                <TextBox Grid.Row="0" Grid.Column="1" x:Name="TimeBox" Margin="0,0,0,8" />
+
+                <TextBlock Grid.Row="1" Text="工件号" Style="{StaticResource Lbl}" VerticalAlignment="Center" />
+                <TextBox Grid.Row="1" Grid.Column="1" x:Name="SnBox" Margin="0,0,0,2" />
+
+                <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource Cap}" TextWrapping="Wrap" Margin="0,0,0,8"
+                           Text="留空则按“前缀 + 日期-当日序号”自动生成" />
+
+                <TextBlock Grid.Row="3" Text="传感器 1（mm）" Style="{StaticResource Lbl}" VerticalAlignment="Center" />
+                <TextBox Grid.Row="3" Grid.Column="1" x:Name="Value1Box" Margin="0,0,0,8" FontFamily="Consolas" />
+
+                <TextBlock Grid.Row="4" Text="传感器 2（mm）" Style="{StaticResource Lbl}" VerticalAlignment="Center" />
+                <TextBox Grid.Row="4" Grid.Column="1" x:Name="Value2Box" Margin="0,0,0,8" FontFamily="Consolas" />
+
+                <TextBlock Grid.Row="5" Text="厚度（mm）" Style="{StaticResource Lbl}" VerticalAlignment="Center" />
+                <Grid Grid.Row="5" Grid.Column="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="0" x:Name="ThicknessBox" FontFamily="Consolas" />
+                    <Button Grid.Column="1" Content="按参数计算" Width="96" Margin="8,0,0,0" Click="OnCalc" />
+                </Grid>
+            </Grid>
+
+            <Grid Margin="0,12,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="112" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="结果" Style="{StaticResource Lbl}" VerticalAlignment="Center" />
+                <ComboBox Grid.Column="1" x:Name="ResultCombo" SelectedIndex="0"
+                          Tag="{Binding SelectedItem, RelativeSource={RelativeSource Self}}" />
+            </Grid>
+
+            <TextBlock x:Name="CalcText" Style="{StaticResource Cap}" TextWrapping="Wrap" Margin="0,12,0,0"
+                       Text="厚度与结果留空时按当前“基准间距 L / 修正偏差 / 上下限”自动计算。" />
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                <Button Content="取消" Width="88" IsCancel="True" />
+                <Button Content="插入" Width="88" Style="{StaticResource BtnPrimary}" Margin="10,0,0,0" IsDefault="True" Click="OnOk" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

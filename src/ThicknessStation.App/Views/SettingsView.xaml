@@ -1,0 +1,378 @@
+<UserControl x:Class="ThicknessStation.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:bh="clr-namespace:ThicknessStation.App.Behaviors"
+             FontFamily="Microsoft YaHei"
+             TextOptions.TextFormattingMode="Display">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,4,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.35*" />
+                    <ColumnDefinition Width="1*" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Margin="0,0,10,0">
+
+                    <!-- ============ 串口参数 ============ -->
+                    <Border Style="{StaticResource Card}" Padding="18,14,18,16">
+                        <StackPanel>
+                            <Grid>
+                                <TextBlock Text="串口参数" Style="{StaticResource H2}" VerticalAlignment="Center" />
+                                <TextBlock Text="普通串口 · ASCII 指令集（6.3）· 8 数据位 / 无校验 / 1 停止位" Style="{StaticResource Cap}"
+                                           HorizontalAlignment="Right" VerticalAlignment="Center" />
+                            </Grid>
+
+                            <Grid Margin="0,10,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="72" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="连接方式" Style="{StaticResource Lbl}" VerticalAlignment="Center" />
+                                <ComboBox Grid.Column="1" ItemsSource="{Binding LinkModes}" Tag="{Binding SelectedLinkMode}"
+                                          SelectedItem="{Binding SelectedLinkMode, Mode=TwoWay}" />
+                            </Grid>
+                            <TextBlock Text="{Binding LinkModeHint}" Style="{StaticResource Cap}"
+                                       TextWrapping="Wrap" Margin="0,6,0,0" />
+
+                            <Grid Margin="0,10,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <!-- 串口 1 -->
+                                <Border Grid.Column="0" Style="{StaticResource CardFlat}" Padding="14,10" Margin="0,0,5,0">
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="串口 1（上传感器）" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource Brush.Text}" />
+                                            <TextBlock Text="STM2-1" Style="{StaticResource Cap}" Margin="8,1,0,0" />
+                                        </StackPanel>
+
+                                        <Grid Margin="0,8,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="72" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="串口号" Style="{StaticResource Lbl}" VerticalAlignment="Center" />
+                                            <ComboBox Grid.Column="1" IsTextSearchEnabled="False"
+                                                      ItemsSource="{Binding Ports}" bh:ComboPortRefresh.Enabled="True"
+                                                      Tag="{Binding Port1}" SelectedItem="{Binding Port1, Mode=TwoWay}" />
+                                            <Button Grid.Column="2" Content="↻" Width="30" Margin="4,0,0,0"
+                                                    Style="{StaticResource TinyBtn}" VerticalAlignment="Center"
+                                                    ToolTip="重新扫描本机串口，刷新候选列表"
+                                                    Command="{Binding Commands.ScanPorts}" />
+                                        </Grid>
+                                        <Grid Margin="0,6,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="72" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="波特率" Style="{StaticResource Lbl}" VerticalAlignment="Center" />
+                                            <ComboBox Grid.Column="1" Tag="{Binding Baud1}"
+                                                      ItemsSource="{Binding BaudRates}" SelectedItem="{Binding Baud1}" />
+                                        </Grid>
+                                        <Grid Margin="0,6,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="72" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="设备 ID" Style="{StaticResource Lbl}" VerticalAlignment="Center" />
+                                            <TextBox Grid.Column="1" Text="{Binding Slave1, UpdateSourceTrigger=PropertyChanged}" />
+                                        </Grid>
+                                        <Grid Margin="0,8,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="72" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="启用" Style="{StaticResource Lbl}" VerticalAlignment="Center" />
+                                            <ToggleButton Grid.Column="2" Style="{StaticResource Switch}" IsChecked="{Binding Enabled1}" />
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- 串口 2 -->
+                                <Border Grid.Column="1" Style="{StaticResource CardFlat}" Padding="14,10" Margin="5,0,0,0">
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="串口 2（下传感器）" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource Brush.Text}" />
+                                            <TextBlock Text="STM2-2" Style="{StaticResource Cap}" Margin="8,1,0,0" />
+                                        </StackPanel>
+
+                                        <Grid Margin="0,8,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="72" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="串口号" Style="{StaticResource Lbl}" VerticalAlignment="Center" />
+                                            <ComboBox Grid.Column="1" IsTextSearchEnabled="False" IsEnabled="{Binding IsTwoPorts}"
+                                                      ItemsSource="{Binding Ports}" bh:ComboPortRefresh.Enabled="True"
+                                                      Tag="{Binding Port2}" SelectedItem="{Binding Port2, Mode=TwoWay}" />
+                                            <Button Grid.Column="2" Content="↻" Width="30" Margin="4,0,0,0"
+                                                    Style="{StaticResource TinyBtn}" VerticalAlignment="Center"
+                                                    ToolTip="重新扫描本机串口，刷新候选列表"
+                                                    Command="{Binding Commands.ScanPorts}" />
+                                        </Grid>
+                                        <Grid Margin="0,6,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="72" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="波特率" Style="{StaticResource Lbl}" VerticalAlignment="Center" />
+                                            <ComboBox Grid.Column="1" Tag="{Binding Baud2}" IsEnabled="{Binding IsTwoPorts}"
+                                                      ItemsSource="{Binding BaudRates}" SelectedItem="{Binding Baud2}" />
+                                        </Grid>
+                                        <Grid Margin="0,6,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="72" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="设备 ID" Style="{StaticResource Lbl}" VerticalAlignment="Center" />
+                                            <TextBox Grid.Column="1" Text="{Binding Slave2, UpdateSourceTrigger=PropertyChanged}" />
+                                        </Grid>
+                                        <Grid Margin="0,8,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="72" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="启用" Style="{StaticResource Lbl}" VerticalAlignment="Center" />
+                                            <ToggleButton Grid.Column="2" Style="{StaticResource Switch}" IsChecked="{Binding Enabled2}" />
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+
+                            <TextBlock Text="{Binding PortHint}"
+                                       Style="{StaticResource Cap}" TextWrapping="Wrap" Margin="0,10,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- ============ 判定参数 ============ -->
+                    <Border Style="{StaticResource Card}" Padding="18,14,18,16" Margin="0,10,0,0">
+                        <StackPanel>
+                            <TextBlock Text="判定参数" Style="{StaticResource H2}" />
+
+                            <Grid Margin="0,10,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid Grid.Column="0" Margin="0,0,10,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="112" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="判断上限（mm）" Style="{StaticResource Lbl}" VerticalAlignment="Center" />
+                                    <TextBox Grid.Column="1" Text="{Binding UpperLimit, UpdateSourceTrigger=PropertyChanged}" />
+                                </Grid>
+                                <Grid Grid.Column="1">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="112" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="判断下限（mm）" Style="{StaticResource Lbl}" VerticalAlignment="Center" />
+                                    <TextBox Grid.Column="1" Text="{Binding LowerLimit, UpdateSourceTrigger=PropertyChanged}" />
+                                </Grid>
+                            </Grid>
+
+                            <TextBlock Text="厚度落在上下限之间（含等于限值）判 Pass，超出判 Fail；只用于判定与报表，不下发传感器。"
+                                       Style="{StaticResource Cap}" TextWrapping="Wrap" Margin="0,10,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- ============ 文件与命名 ============ -->
+                    <Border Style="{StaticResource Card}" Padding="18,14,18,16" Margin="0,10,0,0">
+                        <StackPanel>
+                            <TextBlock Text="文件与命名" Style="{StaticResource H2}" />
+
+                            <Grid Margin="0,8,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="96" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="报表目录" Style="{StaticResource Lbl}" VerticalAlignment="Center" />
+                                <TextBox Grid.Column="1" Text="{Binding ReportDir, UpdateSourceTrigger=PropertyChanged}" />
+                            </Grid>
+                            <Grid Margin="0,6,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="96" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="日志目录" Style="{StaticResource Lbl}" VerticalAlignment="Center" />
+                                <TextBox Grid.Column="1" Text="{Binding LogDir, UpdateSourceTrigger=PropertyChanged}" />
+                            </Grid>
+                            <Grid Margin="0,6,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="96" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="工件号前缀" Style="{StaticResource Lbl}" VerticalAlignment="Center" />
+                                <TextBox Grid.Column="1" Text="{Binding SnPrefix, UpdateSourceTrigger=PropertyChanged}" />
+                            </Grid>
+                            <TextBlock Text="工件号前缀可留空。留空时编号为“日期-当日序号”，如 20261227-0001，序号每天从 0001 起、按库里已有记录续编。"
+                                       Style="{StaticResource Cap}" TextWrapping="Wrap" Margin="0,6,0,0" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1">
+
+                    <!-- ============ 测量参数 ============ -->
+                    <Border Style="{StaticResource Card}" Padding="18,14,18,16">
+                        <StackPanel>
+                            <TextBlock Text="测量参数" Style="{StaticResource H2}" />
+
+                            <Grid Margin="0,10,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="112" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="基准间距 L（mm）" Style="{StaticResource Lbl}" VerticalAlignment="Center" />
+                                <TextBox Grid.Column="1" Text="{Binding BaseGap, UpdateSourceTrigger=PropertyChanged}" />
+                            </Grid>
+                            <Grid Margin="0,6,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="112" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="修正偏差（mm）" Style="{StaticResource Lbl}" VerticalAlignment="Center" />
+                                <TextBox Grid.Column="1" Text="{Binding Offset, UpdateSourceTrigger=PropertyChanged}" />
+                            </Grid>
+                            <Grid Margin="0,8,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="112" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="修正后参与判定" Style="{StaticResource Lbl}" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="关闭时按未修正厚度判定" Style="{StaticResource Cap}" VerticalAlignment="Center" />
+                                <ToggleButton Grid.Column="2" Style="{StaticResource Switch}" IsChecked="{Binding OffsetInJudge}" />
+                            </Grid>
+                            <Grid Margin="0,6,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="112" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="轮询周期（ms）" Style="{StaticResource Lbl}" VerticalAlignment="Center" />
+                                <TextBox Grid.Column="1" Text="{Binding PollInterval, UpdateSourceTrigger=PropertyChanged}" />
+                            </Grid>
+                            <Grid Margin="0,6,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="112" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="同步时间窗（ms）" Style="{StaticResource Lbl}" VerticalAlignment="Center" />
+                                <TextBox Grid.Column="1" Text="{Binding SyncWindow, UpdateSourceTrigger=PropertyChanged}" />
+                            </Grid>
+                            <Grid Margin="0,6,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="112" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="量程范围（mm）" Style="{StaticResource Lbl}" VerticalAlignment="Center" />
+                                <TextBox Grid.Column="1" Text="{Binding RangeMin, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Grid.Column="2" Text="~" Style="{StaticResource Lbl}" Margin="10,0" VerticalAlignment="Center" />
+                                <TextBox Grid.Column="3" Text="{Binding RangeMax, UpdateSourceTrigger=PropertyChanged}" />
+                            </Grid>
+                            <Grid Margin="0,6,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="112" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="跳变阈值（%）" Style="{StaticResource Lbl}" VerticalAlignment="Center" />
+                                <TextBox Grid.Column="1" Text="{Binding MaxJump, UpdateSourceTrigger=PropertyChanged}" />
+                            </Grid>
+                            <Grid Margin="0,6,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="112" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="断开判定（轮）" Style="{StaticResource Lbl}" VerticalAlignment="Center" />
+                                <TextBox Grid.Column="1" Text="{Binding BrokenAfterFailures, UpdateSourceTrigger=PropertyChanged}" />
+                            </Grid>
+
+                            <TextBlock Text="厚度 T = L − A − B，加修正偏差后显示；相邻两帧变化超过量程的该百分比按异常帧丢弃。"
+                                       Style="{StaticResource Cap}" TextWrapping="Wrap" Margin="0,10,0,0" />
+                            <TextBlock Text="读取失败不立刻判断开：串口保持打开、下一轮继续读，读到一次有效读数立即恢复正常；连续这么多轮都没有有效应答才把该路标为通信异常。串口本身拔线或端口异常时不受该值限制，当场判断开并自动重连。"
+                                       Style="{StaticResource Cap}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- ============ 配置文件 ============ -->
+                    <Border Style="{StaticResource Card}" Padding="18,14,18,16" Margin="0,10,0,0">
+                        <StackPanel>
+                            <TextBlock Text="参数文件" Style="{StaticResource H2}" />
+                            <Border Style="{StaticResource CardFlat}" Padding="10,8" Margin="0,8,0,0">
+                                <TextBlock Text="{Binding ConfigPathText}" FontFamily="Consolas" FontSize="11"
+                                           Foreground="{StaticResource Brush.TextSec}" TextWrapping="Wrap" />
+                            </Border>
+                            <TextBlock Text="bin 文件带版本号与 CRC32 校验；校验失败时保留原文件不覆盖，可用“导入配置”恢复备份。"
+                                       Style="{StaticResource Cap}" TextWrapping="Wrap" Margin="0,8,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- ============ 变更记录 ============ -->
+                    <Border Style="{StaticResource Card}" Padding="18,14,18,16" Margin="0,10,0,0">
+                        <StackPanel>
+                            <Grid>
+                                <TextBlock Text="本次变更记录" Style="{StaticResource H2}" />
+                                <TextBlock Text="保存后逐项写入日志文件" Style="{StaticResource Cap}"
+                                           HorizontalAlignment="Right" VerticalAlignment="Center" />
+                            </Grid>
+                            <ScrollViewer Height="110" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,8,0,0">
+                                <TextBlock Text="{Binding ChangeLog}" FontSize="11.5" LineHeight="17"
+                                           Foreground="{StaticResource Brush.TextSec}" TextWrapping="Wrap" />
+                            </ScrollViewer>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+
+        <!-- ============ 底部按钮 ============ -->
+        <Border Grid.Row="1" Style="{StaticResource Card}" Padding="18,10" Margin="0,10,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding ErrorText}" FontSize="12.5" Foreground="{StaticResource Brush.Ng}" TextWrapping="Wrap">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding HasError}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <TextBlock Text="保存后立即生效：连接方式/串口号/设备 ID 变化会重开串口，标定值与判定限值即时用于下一次测量。"
+                               Style="{StaticResource Cap}" TextWrapping="Wrap" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="导出配置" Command="{Binding Commands.Export}" Margin="0,0,8,0" />
+                    <Button Content="导入配置" Command="{Binding Commands.Import}" Margin="0,0,8,0" />
+                    <Button Content="恢复默认" Command="{Binding Commands.Restore}" Margin="0,0,8,0" />
+                    <Button Content="保存" Width="110" Style="{StaticResource BtnPrimary}" Command="{Binding Commands.Save}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
+

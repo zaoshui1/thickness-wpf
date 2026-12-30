@@ -1,0 +1,27 @@
+﻿<Window x:Class="ThicknessStation.App.Controls.ConfirmDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="确认" Width="460" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        ShowInTaskbar="False" Background="{StaticResource Brush.Surface}"
+        FontFamily="Microsoft YaHei" UseLayoutRounding="True">
+    <Border Padding="24,22,24,20">
+        <StackPanel>
+            <TextBlock x:Name="TitleText" Text="确认操作" FontSize="15" FontWeight="SemiBold"
+                       Foreground="{StaticResource Brush.Text}" />
+            <TextBlock x:Name="MessageText" Text="是否继续？" FontSize="13" TextWrapping="Wrap"
+                       Foreground="{StaticResource Brush.TextSec}" Margin="0,10,0,0" LineHeight="21" />
+
+            <StackPanel x:Name="InputPanel" Margin="0,14,0,0" Visibility="Collapsed">
+                <TextBlock x:Name="InputLabel" Text="原因" FontSize="12.5" Foreground="{StaticResource Brush.TextSec}" />
+                <TextBox x:Name="InputBox" Height="62" Margin="0,6,0,0" AcceptsReturn="True"
+                         TextWrapping="Wrap" VerticalContentAlignment="Top" Padding="8,6" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                <Button Content="取消" Width="88" IsCancel="True" Click="OnCancel" />
+                <Button Content="确定" Width="88" Style="{StaticResource BtnPrimary}" Margin="10,0,0,0" Click="OnOk" IsDefault="True" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>
